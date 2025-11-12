@@ -1,0 +1,48 @@
+.SideBar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 260px;
+  height: 100vh;
+  background-color: #f9fafb;
+  border-right: 1px solid #e5e7eb;
+  padding: 24px 16px;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05);
+}
+
+.SideBar img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 16px;
+  border: 2px solid #d1d5db;
+}
+
+.SideBar p {
+  font-size: 16px;
+  color: #374151;
+  margin: 4px 0;
+  text-align: center;
+}
+
+.SideBar button {
+  margin-top: 20px;
+  padding: 10px 16px;
+  background-color: #3b82f6;
+  color: white;
+  font-weight: 500;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.SideBar button:hover {
+  background-color: #2563eb;
+}
+
+.SideBar button:active {
+  background-color: #1d4ed8;
+}
