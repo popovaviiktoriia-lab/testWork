@@ -13,6 +13,7 @@ const courseSchema = new mongoose.Schema({
     },
   ],
   students: [{ type: mongoose.Schema.Types.ObjectId, ref: "Student" }],
+  teacher: {type: mongoose.Schema.Types.ObjectId, ref: "Student"},
 },
   {
     versionKey: false,

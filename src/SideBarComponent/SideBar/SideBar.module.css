@@ -46,3 +46,24 @@
 .SideBar button:active {
   background-color: #1d4ed8;
 }
+
+.toggleButton {
+  text-transform: none;
+  font-size: 1rem;
+  width: 80%;
+  color: black;
+  background-color: #2c2acb;
+}
+
+.toggleButton:hover {
+  background-color: #d5d5d5;
+}
+
+.selected {
+  color: white;
+  background-color: #1947d2;
+}
+
+.selected:hover {
+  background-color: #1565c0;
+}

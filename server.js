@@ -1,49 +1,33 @@
 import express from 'express';
 import MongoDB from './MongoDB.js';
 import cors from "cors";
-import { Server } from "socket.io";
-import http from "http";            
+import cookieParser from "cookie-parser";
+
 //routes
-import studentRoute from './routes/studentRoute.js'
-import courseRoute from './routes/courseRoute.js'
+import studentRoute from './routes/studentRoute.js';
+import courseRoute from './routes/courseRoute.js';
 
 const app = express();
 
-app.use(cors())
+app.use(cors({
+  origin: "http://localhost:3000",
+  credentials: true
+}));
+
+app.use(cookieParser());
+app.use(express.json());
 
 const PORT = 5000;
-const server = http.createServer(app);
 
-MongoDB()
-app.use(express.json());
-app.get("", (req, res) => {
-  res.json("HELLO SERVER")
+MongoDB();
+
+app.get("/", (req, res) => {
+  res.json("HELLO SERVER");
 });
 
-app.use('/api/student', studentRoute)
-app.use('/api/course', courseRoute)
+app.use('/api/student', studentRoute);
+app.use('/api/course', courseRoute);
 
-const io = new Server(server, {
-  cors: {
-    origin: "http://localhost:3000",
-    methods: ["GET", "POST", "PATCH"]
-  }
-});
-
-io.on("connection", (socket) => {
-  console.log("Пользователь подключился:", socket.id);
-
-  socket.on("subscriber", (data) => {
-    io.emit("messageReceived", {
-      message: `Новый подписчик на курс ${data.courseId}`,
-      data,
-    });
-  });
-
-  socket.on("disconnect", () => {
-    console.log("Пользователь отключился:", socket.id);
-  });})
-
-server.listen(PORT, () => {
+app.listen(PORT, () => {
   console.log(`Server runs on: http://localhost:${PORT}`);
 });
